@@ -1,0 +1,25 @@
+# Render blueprint for the ShopEasy backend.
+# In Render: New → Blueprint → connect this repo → it reads this file.
+# Secrets (sync: false) must be filled in the Render dashboard.
+services:
+  - type: web
+    name: shopeasy-api
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm install
+    startCommand: node src/index.js
+    healthCheckPath: /
+    envVars:
+      - key: MONGO_URI            # MongoDB Atlas connection string
+        sync: false
+      - key: JWT_SECRET           # any long random string
+        sync: false
+      - key: CLIENT_URL           # your Vercel URL, e.g. https://shopeasy.vercel.app
+        sync: false
+      - key: STRIPE_SECRET_KEY    # optional → demo mode if unset
+        sync: false
+      - key: OPENAI_API_KEY       # optional → fallback if unset
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
